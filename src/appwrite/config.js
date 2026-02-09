@@ -26,7 +26,7 @@ export class Service {
         content,
         featuredImage,
         status,
-        authorId,
+        authorId: authorId
         
       }
     );
@@ -82,9 +82,10 @@ export class Service {
   }
 
   getFilePreview(fileId) {
-    console.log(
-  'inside the preview img   '+ this.bucket.getFilePreview(conf.appwriteBucketId, fileId)
-)
+//     console.log(
+//   'inside the preview img   '+ this.bucket.getFilePreview(conf.appwriteBucketId, fileId)
+// )
+ if (!fileId) return null; 
 
   return this.bucket.getFileView(conf.appwriteBucketId, fileId);
   }

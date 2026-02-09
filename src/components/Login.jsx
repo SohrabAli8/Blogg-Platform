@@ -33,13 +33,11 @@ function Login() {
 
   return (
         <div
-    className='flex items-center justify-center w-full'
+    className='flex items-center justify-center w-full m-10'
     >
-        <div className={`mx-auto w-full max-w-lg bg-white rounded-xl p-10 border border-black/10`}>
-        <div className="mb-12 flex justify-center">
-                    
-        </div>
-        <h2 className="text-center text-2xl font-bold leading-tight">Sign in to your account</h2>
+        <div className={`hover:shadow-xl shadow-lg transition duration-200 mx-auto w-full max-w-lg bg-white rounded-xl p-10 border border-black/10`}>
+
+        <h2 className="text-center text-2xl font-bold leading-tight  mt-4">Sign in to your account</h2>
         <p className="mt-2 text-center text-base text-black/60">
                     Don&apos;t have any account?&nbsp;
                    <Link to='/signup' 
@@ -49,7 +47,7 @@ function Login() {
                    </Link>
         </p>
         {error && <p className='text-red-500 mt-8 text-center'>{error}</p>}
-      <form onSubmit={handleSubmit(login)} className='mt-8' >
+      <form onSubmit={handleSubmit(login)} className='mt-14' >
         <div className='space-y-5'>
           <Input
           label='Email'
@@ -73,7 +71,9 @@ function Login() {
           />
           <Button
           type='submit'
-          className='w-full'
+          bgColor='bg-black'
+          textColor='red'
+          className='w-full text-amber-50 cursor-pointer'
           >Sign In 
           </Button>
         </div>

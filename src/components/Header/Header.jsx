@@ -52,7 +52,7 @@ function Header() {
         {navItem.map((item)=>
         item.active && <li key={item.name}>
             <button  onClick={()=>navigate(item.slug)}
-                className='mx-2 px-6 p-2 rounded-2xl hover:text-green-200'>
+                className='mx-2 px-6 p-2 rounded-2xl hover:text-teal-600'>
                 {item.name}
             </button>
         </li>

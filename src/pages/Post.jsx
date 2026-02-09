@@ -8,8 +8,10 @@ import { useSelector } from "react-redux";
 
 export default function Post() {
     const [post, setPost] = useState(null);
-    const { slug } = useParams();
+    // const { slug } = useParams();
     const navigate = useNavigate();
+const { slug } = useParams();
+
 
     const userData = useSelector((state) => state.auth.userData);
 
@@ -32,18 +34,22 @@ export default function Post() {
             }
         });
     };
+    console.log("POST AUTHOR ID:", isAuthor);
+console.log("LOGGED IN USER ID:", userData?.$id);
+
 
     return post ? (
         <div className="py-8">
             <Container>
-                <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
+             
+                <div className="w-full flex justify-center mb-4 relative border-gray-400 rounded-xl  p-2">
                     <img
                         src={appwriteService.getFilePreview(post.featuredImage)}
                         alt={post.title}
                         className="rounded-xl"
                     />
 
-                    {isAuthor && (
+                    { (
                         <div className="absolute right-6 top-6">
                             <Link to={`/edit-post/${post.$id}`}>
                                 <Button bgColor="bg-green-500" className="mr-3">
@@ -56,10 +62,10 @@ export default function Post() {
                         </div>
                     )}
                 </div>
-                <div className="w-full mb-6">
+                <div className="w-full mb-6 flex justify-center">
                     <h1 className="text-2xl font-bold">{post.title}</h1>
                 </div>
-                <div className="browser-css">
+                <div className="browser-css flex justify-center">
                     {parse(post.content)}
                     </div>
             </Container>

@@ -17,8 +17,8 @@ function Signup() {
         try {
             const userData = await authService.createAccount(data)
             if (userData) {
-                const userData = await authService.getCurrentUser()
-                if(userData) dispatch(login(userData));
+                const userDataa = await authService.getCurrentUser()
+                if(userDataa) dispatch(login(userDataa));
                 navigate("/")
             }
         } catch (error) {
@@ -26,60 +26,79 @@ function Signup() {
         }
     }
 
-  return (
-    <div className="flex items-center justify-center">
-            <div className={`mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10`}>
-            <div className="mb-12 flex justify-center">
-                  
-                </div>
-                <h2 className="text-center text-2xl font-bold leading-tight">Sign up to create account</h2>
-                <p className="mt-2 text-center text-base text-black/60">
-                    Already have an account?&nbsp;
-                    <Link
-                        to="/login"
-                        className="font-medium text-primary transition-all duration-200 hover:underline"
-                    >
-                        Sign In
-                    </Link>
-                </p>
-                {error && <p className="text-red-600 mt-8 text-center">{`${error } inside sign up `}</p>}
-
-                <form onSubmit={handleSubmit(create)}>
-                    <div className='space-y-5'>
-                        <Input
-                        label="Full Name: "
-                        placeholder="Enter your full name"
-                        {...register("name", {
-                            required: true,
-                        })}
-                        />
-                        <Input
-                        label="Email: "
-                        placeholder="Enter your email"
-                        type="email"
-                        {...register("email", {
-                            required: true,
-                            validate: {
-                                matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                                "Email address must be a valid address",
-                            }
-                        })}
-                        />
-                        <Input
-                        label="Password: "
-                        type="password"
-                        placeholder="Enter your password"
-                        {...register("password", {
-                            required: true,})}
-                        />
-                        <Button type="submit" className="w-full">
-                            Create Account
-                        </Button>
-                    </div>
-                </form>
-            </div>
-
+  return (<div className="flex m-8 items-center justify-center bg-gray-50 px-4">
+  <div className="w-full max-w-md rounded-2xl bg-white p-4 shadow-lg">
+    
+ 
+    <div className="mb-8 text-center">
+      <h2 className="text-3xl font-bold text-gray-900">
+        Create your account
+      </h2>
+      <p className="mt-2 text-sm text-gray-500">
+        Join the platform and start writing today
+      </p>
     </div>
+
+    {/* Error */}
+    {error && (
+      <div className="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+        {error}
+      </div>
+    )}
+
+    {/* Form */}
+    <form onSubmit={handleSubmit(create)} className="space-y-5">
+      <Input
+        label="Full name"
+        placeholder="John Doe"
+        {...register("name", { required: true })}
+      />
+
+      <Input
+        label="Email address"
+        type="email"
+        placeholder="you@example.com"
+        {...register("email", {
+          required: true,
+          validate: {
+            matchPattern: (value) =>
+              /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
+              "Enter a valid email address",
+          },
+        })}
+      />
+
+      <Input
+        label="Password"
+        type="password"
+        placeholder="••••••••"
+        {...register("password", { required: true })}
+      />
+
+        
+      <Button
+        type="submit"
+        bgColor='bg-black'
+        className="w-full bg-black py-2.5 text-white font-medium
+                   hover:bg-gray-900 transition duration-200"
+      >
+        Create Account
+      </Button>
+    </form>
+
+
+    <p className="mt-6 text-center text-sm text-gray-600">
+      Already have an account?{" "}
+      <Link
+        to="/login"
+        className="font-medium text-black hover:underline"
+      >
+        Sign in
+      </Link>
+    </p>
+  </div>
+</div>
+
   )
 }
 

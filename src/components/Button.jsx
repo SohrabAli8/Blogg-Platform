@@ -5,7 +5,7 @@ function Button({
   type = "button",
   bgColor = "bg-white",
   textColor = "text-black",
-  className = "",
+  className ,
   ...props
 }) {
   return (
