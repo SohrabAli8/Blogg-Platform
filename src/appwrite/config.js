@@ -1,134 +1,92 @@
-import { Client, Databases, Storage, ID, Query } from "appwrite";
-import conf from "../conf/conf";
+import conf from "../conf/conf.js";
+import { Client, ID, Databases, Storage } from "appwrite";
 
 export class Service {
-  client;
+  client = new Client();
   databases;
-  storage;
+  bucket;
 
   constructor() {
-    this.client = new Client()
+    this.client
       .setEndpoint(conf.appwriteUrl)
-      .setProject(conf.appwriteProjectId);
+      .setProject(conf.appwriteProjectId)
 
     this.databases = new Databases(this.client);
-    this.storage = new Storage(this.client);
+    this.bucket = new Storage(this.client);
   }
 
-  // ✅ Create Post
-  async createPost({ title, slug, content, featuredImage, status, userId }) {
-    try {
-      return await databases.createDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug, // documentId
-        {
-          title,
-          content,
-          featuredImage,
-          status,
-          userId,
-        }
-      );
-    } catch (error) {
-      console.error("Appwrite :: createPost error", error);
-      throw error;
-    }
-  }
-
-  // ✅ Update Post
-  async updatePost(slug, data) {
-    try {
-      return await databases.updateDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug,
-        data
-      );
-    } catch (error) {
-      console.error("Appwrite :: updatePost error", error);
-      throw error;
-    }
-  }
-
-  // ✅ Delete Post
-  async deletePost(slug) {
-    try {
-      return await databases.deleteDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug
-      );
-    } catch (error) {
-      console.error("Appwrite :: deletePost error", error);
-      throw error;
-    }
-  }
-
-  // ✅ Get Single Post
-  async getPost(slug) {
-    try {
-      return await databases.getDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug
-      );
-    } catch (error) {
-      console.error("Appwrite :: getPost error", error);
-      throw error;
-    }
-  }
-
-  // ✅ Get All Posts
-  async createPost(data) {
-  try {
+  async createPost({ title, slug, content, featuredImage, status, authorId }) {
     return await this.databases.createDocument(
       conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-      
-      ID.unique(),        // 🔥 REQUIRED
+      conf.appwriteCollectionId,
+      ID.unique(),
+      {
+        title,
+        slug,
+        content,
+        featuredImage,
+        status,
+        authorId,
+        
+      }
+    );
+  }
+
+  async updatePost(id, data) {
+    return await this.databases.updateDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      id,
       data
     );
-  } catch (error) {
-    console.error("CREATE POST ERROR:", error);
-    throw error;
   }
+
+  async deletePost(id) {
+    await this.databases.deleteDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      id
+    );
+    return true;
+  }
+
+  async getPost(id) {
+    return await this.databases.getDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      id
+    );
+  }
+
+  async getPosts() {
+    return await this.databases.listDocuments(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId
+    );
+  }
+
+ 
+  async uploadFile(file) {
+  return await this.bucket.createFile(
+    conf.appwriteBucketId,
+    ID.unique(),
+    file,
+    
+  );
 }
 
 
-  // ✅ Upload File
-  async uploadFile(file) {
-    try {
-      return await storage.createFile(
-        conf.appwriteBucketId,
-        ID.unique(),
-        file
-      );
-    } catch (error) {
-      console.error("Appwrite :: uploadFile error", error);
-      throw error;
-    }
-  }
-
-  // ✅ Delete File
   async deleteFile(fileId) {
-    try {
-      return await storage.deleteFile(
-        conf.appwriteBucketId,
-        fileId
-      );
-    } catch (error) {
-      console.error("Appwrite :: deleteFile error", error);
-      throw error;
-    }
+    await this.bucket.deleteFile(conf.appwriteBucketId, fileId);
+    return true;
   }
 
-  // ✅ Get File (BEST for images)
   getFilePreview(fileId) {
-    return storage.getFileView(
-      conf.appwriteBucketId,
-      fileId
-    );
+    console.log(
+  'inside the preview img   '+ this.bucket.getFilePreview(conf.appwriteBucketId, fileId)
+)
+
+  return this.bucket.getFileView(conf.appwriteBucketId, fileId);
   }
 }
 

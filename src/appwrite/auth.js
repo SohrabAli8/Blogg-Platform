@@ -16,7 +16,7 @@ export class AuthService {
 
   async createAccount({ email, password, name }) {
     try {
-      const user = await account.create(
+      const user = await this.account.create(
         ID.unique(),
         email,
         password,
@@ -50,13 +50,19 @@ export class AuthService {
     }
   }
 
- async getCurrentUser() {
+async getCurrentUser() {
   try {
-    return await this.account.get();
-  } catch {
-    return null; 
+    return await this.account.get()
+  } catch (error) {
+    if (error?.code === 401) {
+      // user not logged in – totally normal
+      return null
+    }
+    throw error // real error → still visible
   }
 }
+
+
 
 }
 

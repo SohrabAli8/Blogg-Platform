@@ -19,18 +19,20 @@ export default function PostForm({ post }) {
     const userData = useSelector((state) => state.auth.userData);
 
     const submit = async (data) => {
+            console.log("Inside submit");
+
         if (post) {
             const file = data.image[0] ? await appwriteService.uploadFile(data.image[0]) : null;
+            console.log("STEP 1 — UPLOADED FILE:", file);
 
             if (file) {
                 appwriteService.deleteFile(post.featuredImage);
             }
 
-            const dbPost = await appwriteService.updatePost(post.$id, {
-                ...data,
-                featuredImage: file ? file.$id : undefined,
-            });
-
+                    const dbPost = await appwriteService.updatePost(post.$id, {
+                    ...data,
+                         featuredImage: file ? file.$id : post.featuredImage,
+                            });
             if (dbPost) {
                 navigate(`/post/${dbPost.$id}`);
             }
@@ -40,12 +42,15 @@ export default function PostForm({ post }) {
             if (file) {
                 const fileId = file.$id;
                 data.featuredImage = fileId;
-                const dbPost = await appwriteService.createPost({ ...data, userId: userData.$id });
+                const dbPost = await appwriteService.createPost({ ...data, userId: userData.$id, });
+                    console.log("STEP 1 — UPLOADED FILE:", file);
 
                 if (dbPost) {
                     navigate(`/post/${dbPost.$id}`);
                 }
+
             }
+            
         }
     };
 

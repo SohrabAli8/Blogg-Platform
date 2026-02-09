@@ -8,7 +8,6 @@ function Footer() {
       <div className="mx-auto px-8 py-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           
-          {/* Logo + copyright */}
           <div className="lg:col-span-5">
            
             <p className="text-sm text-gray-400 leading-relaxed">
@@ -18,7 +17,6 @@ function Footer() {
             </p>
           </div>
 
-          {/* Company */}
           <div className="lg:col-span-2">
             <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-gray-200">
               Company

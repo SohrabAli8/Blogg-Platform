@@ -14,18 +14,19 @@ function App() {
       const [loading, setLoading]= useState(true);
       const dispatch= useDispatch();
 
-      useEffect(()=>{
-        authService.getCurrentUser()
-        .then((userData)=>{
-          if(userData){
-            dispatch(login({userData}))
-          }
-          else dispatch(logout())
-        })
-        .finally(()=>setLoading(false))
+    // App.jsx
+useEffect(() => {
+ 
 
-      },[])
+  authService.getCurrentUser()
+    .then(user => {
+      if (user) dispatch(login({ userData: user }))
+      else dispatch(logout())
+    })
+    .finally(() => setLoading(false))
+}, [])
       
+
       return !loading ?(
         <div className='min-h-screen flex flex-wrap content-between bg-yellow-200'>
 
